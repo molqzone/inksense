@@ -1,0 +1,144 @@
+{
+  "name": "ISKP",
+  "version": 1,
+  "endianness": "little",
+  "magicHex": "49534b50",
+  "headerSize": 28,
+  "crcSize": 4,
+  "crcPoly": "0xEDB88320",
+  "maxPayloadLen": 65536,
+  "defaultPorts": {
+    "controlInput": 19527,
+    "videoMedia": 19528,
+    "discovery": 19529
+  },
+  "headerFlags": {
+    "ACK_REQUIRED": 1,
+    "RETRANSMIT": 2
+  },
+  "msgTypes": {
+    "HELLO": 1,
+    "HELLO_ACK": 2,
+    "ACK": 3,
+    "PING": 4,
+    "PONG": 5,
+    "BYE": 6,
+    "PEN_BATCH": 10,
+    "TOUCH_FRAME": 11,
+    "KEY_EVENT": 12,
+    "PROFILE_SYNC": 13,
+    "DISPLAY_REQ": 14,
+    "DISPLAY_STATE": 15,
+    "VIDEO_CHUNK": 20,
+    "VIDEO_FEEDBACK": 21
+  },
+  "helloFixedSize": 19,
+  "helloMaxNameLen": 64,
+  "helloAckSize": 24,
+  "helloAckStatus": {
+    "OK": 0,
+    "PAIRING_REQUIRED": 1,
+    "AUTH_FAILED": 2,
+    "BUSY": 3,
+    "UNSUPPORTED_VERSION": 4
+  },
+  "displayModes": {
+    "MIRROR": 0,
+    "EXTENDED_VIRTUAL": 1
+  },
+  "byeReasons": {
+    "NORMAL": 0,
+    "APP_EXIT": 1,
+    "HOST_SHUTDOWN": 2,
+    "WATCHDOG_TIMEOUT": 3,
+    "REPLACED": 4
+  },
+  "penBatchActions": {
+    "MOVE": 0,
+    "DOWN_START": 1,
+    "UP_END": 2,
+    "HOVER": 3,
+    "LEAVE": 4
+  },
+  "penBatchFlags": {
+    "BARREL_BUTTON": 1,
+    "ERASER": 2,
+    "DOUBLE_TAP": 4
+  },
+  "penBatchMaxSamples": 48,
+  "penBatchPayloadHeaderSize": 10,
+  "penSampleSize": 24,
+  "penMaxTiltRad": 1.571,
+  "touchFrameHeaderSize": 4,
+  "touchContactSize": 16,
+  "touchMaxContacts": 10,
+  "touchActions": {
+    "MOVE": 0,
+    "DOWN": 1,
+    "UP": 2,
+    "CANCEL": 3
+  },
+  "keyCmdIds": {
+    "UNDO": 1,
+    "REDO": 2,
+    "NAV_HOLD": 3,
+    "TOOL_A": 4,
+    "TOOL_B": 5,
+    "CANCEL": 6,
+    "RIGHT_CLICK": 7,
+    "ENTER": 8,
+    "MOD_A": 9,
+    "MOD_B": 10,
+    "MOD_C": 11,
+    "BRUSH_DEC": 12,
+    "BRUSH_INC": 13,
+    "ZOOM_STEP": 14,
+    "PEN_DOUBLE_TAP": 15
+  },
+  "keyCustomSlotMin": 100,
+  "keyCustomSlotMax": 255,
+  "displayReqTypes": {
+    "SET_ORIENTATION": 1,
+    "SET_DISPLAY_MODE": 2,
+    "SET_STILL_REFINE": 3
+  },
+  "displayOrientations": {
+    "LANDSCAPE": 0,
+    "PORTRAIT": 1
+  },
+  "displayStateFlags": {
+    "HDR_TONEMAPPED_SDR": 1,
+    "STILL_REFINE_ON": 2
+  },
+  "keyActions": {
+    "DOWN": 1,
+    "UP": 2,
+    "TAP": 3
+  },
+  "profileTouchPolicies": {
+    "NATIVE_TOUCH": 0,
+    "GESTURE_SHORTCUTS": 1,
+    "PEN_ONLY": 2
+  },
+  "profileMaxNameLen": 48,
+  "profileMaxSlots": 12,
+  "profileMaxSlotLabelLen": 24,
+  "videoChunkHeaderSize": 20,
+  "videoCodecs": {
+    "NONE": 0,
+    "H264": 1,
+    "HEVC": 2,
+    "HEVC_10BIT": 3,
+    "STILL_LOSSLESS": 10
+  },
+  "videoFrameFlags": {
+    "KEYFRAME_IDR": 1,
+    "STILL_REFINEMENT": 2,
+    "CODEC_CONFIG": 4
+  },
+  "videoFeedbackTypes": {
+    "REQUEST_IDR": 1,
+    "STATS_REPORT": 2,
+    "REQUEST_STILL_REFRESH": 3
+  }
+}

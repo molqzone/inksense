@@ -1,0 +1,44 @@
+# Build outputs (Rust / .NET / Android / Gradle)
+**/target/
+**/build/
+**/bin/
+**/obj/
+**/out/
+**/.gradle/
+**/.cxx/
+dist/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv/
+
+# IDE & user state
+.idea/
+.vscode/
+.vs/
+*.iml
+*.user
+*.suo
+*.rs.bk
+
+# Secrets & signing
+*.keystore
+*.jks
+android/local.properties
+
+# Local SDK / toolchain caches (not committed)
+.android-sdk/
+.toolchain/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
