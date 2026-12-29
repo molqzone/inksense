@@ -5,6 +5,7 @@
 **/obj/
 **/out/
 **/.gradle/
+**/.kotlin/
 **/.cxx/
 dist/
 *.apk

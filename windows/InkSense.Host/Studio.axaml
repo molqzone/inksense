@@ -1,0 +1,151 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:InkSense.Host" x:Class="InkSense.Host.Studio"
+        Title="InkSense  ·  数位屏工作室" Width="884" Height="760"
+        MinWidth="790" MinHeight="530" WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="26,18" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <PathIcon Width="26" Height="26" Foreground="{DynamicResource AccentBrush}"
+                    Data="M0 36 L7 13 L21 0 L36 15 L23 29 L0 36 L14 22 A4 4 0 1 0 12 20 Z"/>
+          <TextBlock Text="InkSense" FontSize="24" FontWeight="SemiBold"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="26,0,0,0" Orientation="Horizontal" Spacing="10">
+          <Ellipse x:Name="Dot" Width="7" Height="7" Fill="#828B9A"/>
+          <TextBlock x:Name="Status" Classes="mono" Text="等待 MatePad 连接" TextTrimming="CharacterEllipsis" MaxWidth="310"/>
+        </StackPanel>
+        <Button Grid.Column="2" Classes="link" Content="无线配对" Click="ShowPair" Margin="0,0,12,0"/>
+        <Button Grid.Column="3" x:Name="Pause" Content="暂停输入" Click="OnPause"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Padding="26,10" Background="{DynamicResource WellBrush}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <TextBlock Classes="sub" x:Name="Hint" TextTrimming="CharacterEllipsis"/>
+        <Button Classes="link" Grid.Column="1" Content="外观与启动" Click="ShowPreferences"/>
+        <Button Classes="link" Grid.Column="2" Content="诊断与遥测" Click="Diagnostics"/>
+      </Grid>
+    </Border>
+    <ScrollViewer>
+      <StackPanel Margin="26,14,26,14" Spacing="10">
+        <TextBlock x:Name="Warning" IsVisible="False" Foreground="#D29922" TextWrapping="Wrap"/>
+        <StackPanel x:Name="Preferences" IsVisible="False" Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="14">
+            <TextBlock Text="工作室主题"/>
+            <ComboBox x:Name="ThemeChoice" Width="180"/>
+            <CheckBox x:Name="Startup" Content="登录后启动并收起到托盘"/>
+          </StackPanel>
+          <Border Classes="section"/>
+        </StackPanel>
+        <Grid x:Name="Pair" IsVisible="False" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <TextBlock x:Name="Computer" Classes="heading"/>
+              <ToggleSwitch x:Name="Wifi" OnContent="无线已开启" OffContent="开启无线"/>
+            </StackPanel>
+            <TextBlock Classes="sub" Text="仅在可信局域网使用。画面和笔触未加密。配对码两分钟内有效。"/>
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <TextBlock Classes="mono blue" FontSize="26" x:Name="Code" Text="------"/>
+              <Button x:Name="Generate" Content="生成配对码" Click="OnCode"/>
+              <Button Classes="link" Content="忘记平板" Click="OnForget"/>
+            </StackPanel>
+          </StackPanel>
+          <Image Grid.Column="1" Width="110" Height="110" x:Name="Qr"/>
+        </Grid>
+        <Grid ColumnDefinitions="*,48,*">
+          <Border Grid.Column="1" HorizontalAlignment="Center" Background="{DynamicResource LineBrush}" Width="1"/>
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="显示与画质" Classes="heading"/>
+              <Button Grid.Column="1" Classes="link" Content="刷新屏幕" Click="RefreshScreens"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,*">
+              <Button x:Name="Mirror" HorizontalAlignment="Stretch" Content="镜像屏幕" Click="OnMirror"/>
+              <Button x:Name="Extended" Grid.Column="1" HorizontalAlignment="Stretch" Content="3:2 独立扩展屏" Click="OnExtended"/>
+            </Grid>
+            <ComboBox x:Name="ScreensList"/>
+            <StackPanel x:Name="Vdd" IsVisible="False" Spacing="6">
+              <TextBlock TextWrapping="Wrap" Classes="sub" Text="启用 Virtual Display Driver 后，在 Windows 设置中扩展桌面，推荐 2100 × 1380，缩放 150% 或 175%。"/>
+              <WrapPanel>
+                <Button Classes="link" Content="驱动下载" Click="Driver"/>
+                <Button Classes="link" Content="显示设置" Click="DisplaySettings"/>
+                <Button Classes="link" Content="横屏" Click="Landscape"/>
+                <Button Classes="link" Content="竖屏" Click="Portrait"/>
+              </WrapPanel>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,Auto">
+              <ComboBox x:Name="Quality"/>
+              <CheckBox Margin="18,0,0,0" Grid.Column="1" x:Name="Refine" Content="静止高清补帧"/>
+            </Grid>
+            <Border Classes="section">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="压感曲线" Classes="heading"/>
+                <TextBlock Classes="sub mono" Grid.Column="1" x:Name="Pressure" Text="0 %"/>
+              </Grid>
+            </Border>
+            <Border Background="{DynamicResource WellBrush}" Padding="12">
+              <local:PenBoard x:Name="Curve" Height="108"/>
+            </Border>
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="3">
+              <Button HorizontalAlignment="Stretch" Content="轻手" Click="Light"/>
+              <Button HorizontalAlignment="Stretch" Grid.Column="1" Content="标准" Click="Normal"/>
+              <Button HorizontalAlignment="Stretch" Grid.Column="2" Content="重手" Click="Heavy"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="笔迹防抖"/>
+              <ComboBox Grid.Column="1" x:Name="Smoothing" Width="160"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto">
+              <CheckBox Content="安全试笔 · 暂停系统注入" x:Name="Preview"/>
+              <Button Classes="link" Grid.Column="1" Content="清除" Click="Clear"/>
+            </Grid>
+            <Border Background="{DynamicResource WellBrush}" Height="76">
+              <Grid>
+                <TextBlock HorizontalAlignment="Center" Classes="sub" Text="开启安全试笔后在平板上书写" x:Name="PadTip"/>
+                <local:PenBoard x:Name="Pad"/>
+              </Grid>
+            </Border>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="软件预设" Classes="heading"/>
+              <CheckBox x:Name="Follow" Grid.Column="1" Content="自动跟随"/>
+            </Grid>
+            <ComboBox x:Name="Profiles"/>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+              <TextBlock Text="触控策略"/>
+              <ComboBox Grid.Column="1" x:Name="Touch"/>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+              <TextBlock Text="笔杆双击"/>
+              <TextBox x:Name="DoubleTap" Grid.Column="1"/>
+              <Button Grid.Column="2" Content="保存" Click="SaveDoubleTap"/>
+            </Grid>
+            <Border Classes="section">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="平板快捷条" Classes="heading"/>
+                <Button Classes="link" Grid.Column="1" Content="＋ 添加按键" Click="AddShortcut"/>
+              </Grid>
+            </Border>
+            <StackPanel x:Name="Slots"/>
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4" Margin="0,6,0,0">
+              <Button Content="新建预设" HorizontalAlignment="Stretch" Click="NewProfile"/>
+              <Button Grid.Column="1" Content="导入 JSON" HorizontalAlignment="Stretch" Click="Import"/>
+              <Button Grid.Column="2" Content="导出 JSON" HorizontalAlignment="Stretch" Click="Export"/>
+            </Grid>
+            <TextBlock Classes="sub" Text="点击快捷条项目可修改按键组合和触发方式。" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+        <StackPanel x:Name="Telemetry" IsVisible="False" Spacing="8" Margin="0,16,0,0">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="heading" Text="诊断与遥测"/>
+            <Button Grid.Column="1" Content="导出日志" Click="ExportLog"/>
+          </Grid>
+          <TextBlock Classes="mono" x:Name="Metrics" TextWrapping="Wrap"/>
+          <TextBox x:Name="Logs" FontFamily="Consolas, Microsoft YaHei UI" Height="128" IsReadOnly="True"
+                   AcceptsReturn="True" TextWrapping="Wrap"/>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>
