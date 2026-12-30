@@ -9,6 +9,7 @@ Rules verified by every language binding (Rust cargo test, C# host self-test, Ko
         re-encoding the decoded message yields byte-identical output to <hex_frame>.
   - BAD: decode MUST reject with a non-zero error code (never partially decode or inject).
 """
+import argparse
 import json
 import math
 import os
@@ -220,7 +221,7 @@ def unpack_frame(frame: bytes):
     return mt, fields, sid, seq, ts, flags
 
 
-def gen():
+def gen(check=False):
     ok_lines = []
     seq_counter = 100
     ts_base = 1720000000000000
@@ -441,10 +442,18 @@ def gen():
 
     out = "\n".join(ok_lines + bad_lines) + "\n"
     out_path = os.path.join(ROOT, "protocol", "vectors", "vectors.txt")
+    if check:
+        with open(out_path, "rb") as f:
+            if f.read() != out.encode("utf-8"):
+                raise SystemExit("Golden vectors differ. Review changes before regenerating.")
+        print(f"Verified {len(ok_lines)} OK vectors and {len(bad_lines)} BAD vectors")
+        return
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
     print(f"Wrote {len(ok_lines)} OK vectors and {len(bad_lines)} BAD vectors to {out_path}")
 
 
 if __name__ == "__main__":
-    gen()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="verify the committed vectors without writing")
+    gen(parser.parse_args().check)

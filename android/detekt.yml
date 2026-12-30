@@ -1,0 +1,25 @@
+# Wire IDs/offsets, color tokens and dp values are defined by the frozen specs.
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    maxLineLength: 140
+  ReturnCount:
+    max: 4
+    excludeGuardClauses: true
+naming:
+  FunctionNaming:
+    ignoreAnnotated: [Composable]
+complexity:
+  LongMethod:
+    ignoreAnnotated: [Composable]
+  LongParameterList:
+    ignoreAnnotated: [Composable]
+    functionThreshold: 7
+  ComplexCondition:
+    threshold: 5
+  CyclomaticComplexMethod:
+    threshold: 20
+    ignoreSimpleWhenEntries: true
+  TooManyFunctions:
+    thresholdInClasses: 18
